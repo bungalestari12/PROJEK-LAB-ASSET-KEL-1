@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0 fw-bold">Data Aset Laboratorium</h2>
+    {% if session.role == 'Admin' %}
+    <a href="/add" class="btn btn-success">+ Tambah Item Baru</a>
+    {% endif %}
+</div>
+
+<div class="card p-3 shadow-sm mb-4 bg-white">
+    <form class="d-flex" action="/assets" method="GET">
+        <input class="form-control me-2" type="search" name="search" value="{{ search }}" placeholder="Cari berdasarkan nama barang atau lokasi ruangan...">
+        <button class="btn btn-primary" type="submit">Cari</button>
+    </form>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nama Barang</th>
+                <th>Kategori</th>
+                <th>Total unit</th>
+                <th>Kondisi Baik</th>
+                <th>Kondisi Rusak</th>
+                <th>Lokasi</th>
+                <th>Aksi Kelola</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for a in assets %}
+            <tr>
+                <td><b>{{ a.id }}</b></td>
+                <td class="text-start">{{ a.nama_barang }}</td>
+                <td><span class="badge bg-light text-dark border">{{ a.kategori }}</span></td>
+                <td><span class="fw-bold">{{ a.jumlah_total }}</span></td>
+                <td><span class="text-success fw-bold">{{ a.kondisi_baik }}</span></td>
+                <td><span class="text-danger fw-bold">{{ a.kondisi_rusak }}</span></td>
+                <td>{{ a.lokasi }}</td>
+                <td>
+                    <div class="btn-group">
+                        <a href="/edit/{{ a.id }}" class="btn btn-sm btn-warning text-white">Edit</a>
+                        {% if session.role == 'Admin' %}
+                        <a href="/delete/{{ a.id }}" class="btn btn-sm btn-danger" onclick="return confirm('Apakah Anda benar-benar yakin ingin menghapus aset: {{ a.nama_barang }}?')">Hapus</a>
+                        {% endif %}
+                    </div>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="8" class="text-center text-muted py-4">Data item inventaris tidak ditemukan atau kosong.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

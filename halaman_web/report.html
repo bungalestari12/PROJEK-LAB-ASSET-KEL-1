@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="fw-bold mb-4">Laporan Ringkasan Eksekutif Inventaris</h2>
+
+<div class="row text-center g-3">
+    <div class="col-6 col-md-3">
+        <div class="card bg-info text-white shadow-sm h-100">
+            <div class="card-body d-flex flex-column justify-content-center">
+                <h5 class="card-title">Total Aset</h5>
+                <h2 class="fw-bold mb-0">{{ total }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card bg-success text-white shadow-sm h-100">
+            <div class="card-body d-flex flex-column justify-content-center">
+                <h5 class="card-title">Kondisi Baik</h5>
+                <h2 class="fw-bold mb-0">{{ baik }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card bg-danger text-white shadow-sm h-100">
+            <div class="card-body d-flex flex-column justify-content-center">
+                <h5 class="card-title">Kondisi Rusak</h5>
+                <h2 class="fw-bold mb-0">{{ rusak }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card bg-warning text-dark shadow-sm h-100">
+            <div class="card-body d-flex flex-column justify-content-center">
+                <h5 class="card-title">Rasio Kerusakan</h5>
+                <h2 class="fw-bold mb-0">{{ persen }}%</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mt-4 p-4 shadow-sm bg-white text-center">
+    <h5 class="text-muted mb-3">Unduh berkas laporan mentah dalam format tabel spreadsheet:</h5>
+    <div>
+        <a href="/report?export=csv" class="btn btn-success px-4 py-2">📥 Unduh Laporan (.CSV)</a>
+    </div>
+</div>
+{% endblock %}
